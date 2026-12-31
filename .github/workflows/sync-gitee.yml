@@ -1,0 +1,59 @@
+name: Sync public Gitee master
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-master-sync
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.repository == 'cozytheme-dev/zliving-hdmi' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      TARGET: https://github.com/cozytheme-dev/zliving-hdmi.git
+    steps:
+      - name: Compare public branches without checking out any files
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q --bare mirror.git
+          cd mirror.git
+          git fetch --no-tags "$TARGET" refs/heads/master:refs/heads/github
+          git fetch --no-tags https://gitee.com/jayen1069/zliving-hdmi.git refs/heads/master:refs/heads/gitee
+          old=$(git rev-parse refs/heads/github)
+          new=$(git rev-parse refs/heads/gitee)
+          echo "GitHub: $old  Gitee: $new"
+          if [[ "$old" == "$new" ]]; then
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$old" "$new"; then
+            echo "::error::Not a fast-forward. Review both branches manually."
+            exit 1
+          fi
+          # Keep automation updates under separate, manual review.
+          git diff --quiet "$old" "$new" -- .github/workflows || {
+            echo "::error::Workflow changes require manual review on both platforms."
+            exit 1
+          }
+          echo "update=true" >> "$GITHUB_OUTPUT"
+      - name: Fast-forward GitHub master only
+        if: steps.compare.outputs.update == 'true'
+        working-directory: mirror.git
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c credential.helper='!gh auth git-credential' push "$TARGET" refs/heads/gitee:refs/heads/master
+          remote=$(git ls-remote --exit-code "$TARGET" refs/heads/master)
+          test "${remote%%[[:space:]]*}" = "$(git rev-parse refs/heads/gitee)"
