@@ -1,5 +1,7 @@
 # 极客厅 ZLiving
 
+[官网](https://zliving.cn/) · [下载源码 ZIP](https://zliving.cn/downloads.html) · [Gitee 主仓库](https://gitee.com/jayen1069/zliving-hdmi) · [GitHub 镜像](https://github.com/cozytheme-dev/zliving-hdmi)
+
 把极空间 NAS 通过 HDMI 接到电视上，用一只无线鼠标看本地影片、浏览网页、查看天气和月历。程序跑在极空间上，电视负责显示和播放声音，不用给电视刷机。
 
 **V0.3 · 开发预览，未开放正式安装**　[自助试用](INSTALL.md) · [常见问题](FAQ.md) · [完整模式与恢复](FULL.md) · [第三方说明](THIRD_PARTY.md)
@@ -8,7 +10,7 @@
 
 ![安装向导：在我的设备中确认型号、桌面及音画](wizard.jpg)
 
-上图是电脑上的离线向导，左边的电视为示意。解压后在浏览器打开本地 `wizard.html`，不用提供任何账号。Gitee 文件页仅用于浏览源码。
+上图是电脑上的离线向导，左边的电视为示意。请从下载中心任选一个平台下载源码，解压后在浏览器打开本地 `wizard.html`。离线向导不需要账号。两个平台如有版本差异，以 Gitee 的公开 master 分支为准。
 
 ### 能做到哪一步？
 
