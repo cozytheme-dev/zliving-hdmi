@@ -1,0 +1,18 @@
+[Unit]
+Description=ZLiving HDMI desktop
+After=local-fs.target
+ConditionPathExists=/var/lib/hdmi-tv/start.sh
+
+[Service]
+Type=simple
+User=__DESKTOP_UID__
+Group=__DESKTOP_GID__
+Environment=DISPLAY=__DISPLAY__ GDK_BACKEND=x11 PATH=/usr/bin:/bin:/usr/local/bin
+__COMPONENT_ENV__
+UMask=0077
+WorkingDirectory=/var/lib/hdmi-tv
+ExecStart=/bin/sh /var/lib/hdmi-tv/start.sh
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

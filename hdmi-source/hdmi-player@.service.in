@@ -1,0 +1,19 @@
+[Unit]
+Description=Living room HDMI player
+[Service]
+User=pulse
+Group=pulse
+SupplementaryGroups=video render
+StandardInput=socket
+StandardOutput=null
+StandardError=null
+Environment=DISPLAY=__DISPLAY__ HOME=/nonexistent ZL_HDMI_STATUS=__DRM__ GDK_BACKEND=x11
+Environment=PULSE_SERVER=unix:/run/pulse/native PULSE_SINK=__SINK__
+Environment=LD_LIBRARY_PATH=/var/appstore/pkg/HDMI/xnasplayer/lib:/var/appstore/pkg/HDMI/xnasplayer/lib/vlc VLC_PLUGIN_PATH=/var/appstore/pkg/HDMI/xnasplayer/lib/vlc/plugins
+ExecStart=/usr/bin/python3 -I /usr/local/lib/hdmi-player/player.py --socket
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=2G
+LimitCORE=0

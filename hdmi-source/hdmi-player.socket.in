@@ -1,0 +1,11 @@
+[Unit]
+Description=HDMI local playback
+[Socket]
+ListenSequentialPacket=/run/hdmi-player.sock
+SocketUser=__DESKTOP_UID__
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target
